@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "sakura",
+  "version": "1.0.3-modules.6.compact.1-protected.1",
+  "name": "Sakura",
+  "description": "Sakura - a visuals-first Fabric client for Minecraft 1.21.11 with a dedicated PVP tab.",
+  "authors": [
+    "Saint",
+    "Sakura"
+  ],
+  "license": "All-Rights-Reserved",
+  "icon": "assets/sakura/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.sakura.client.SakuraClient"
+    ]
+  },
+  "mixins": [
+    "sakura.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.19.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

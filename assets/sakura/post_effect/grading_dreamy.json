@@ -1,0 +1,77 @@
+{
+  "targets": {
+    "swap": {}
+  },
+  "passes": [
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "sakura:post/grading",
+      "inputs": [
+        {
+          "sampler_name": "In",
+          "target": "minecraft:main"
+        }
+      ],
+      "output": "swap",
+      "uniforms": {
+        "GradingConfig": [
+          {
+            "name": "Tint",
+            "type": "vec4",
+            "value": [
+              1.06,
+              0.97,
+              1.08,
+              1.0
+            ]
+          },
+          {
+            "name": "Saturation",
+            "type": "float",
+            "value": 1.15
+          },
+          {
+            "name": "Contrast",
+            "type": "float",
+            "value": 0.95
+          },
+          {
+            "name": "Brightness",
+            "type": "float",
+            "value": 1.06
+          },
+          {
+            "name": "Vignette",
+            "type": "float",
+            "value": 0.25
+          }
+        ]
+      }
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "minecraft:post/blit",
+      "inputs": [
+        {
+          "sampler_name": "In",
+          "target": "swap"
+        }
+      ],
+      "uniforms": {
+        "BlitConfig": [
+          {
+            "name": "ColorModulate",
+            "type": "vec4",
+            "value": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        ]
+      },
+      "output": "minecraft:main"
+    }
+  ]
+}
